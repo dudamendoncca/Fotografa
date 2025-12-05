@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotografia Profissional | Maria Eduarda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            position: relative;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.02em;
+        }
+        
+        .font-heading {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.05em;
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.2s ease-out;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        /* Hero Section */
+        .hero-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
+        }
+        
+        /* Logo styling */
+        .logo-img {
+            height: 80px;
+            width: auto;
+            max-width: 400px;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: auto;
+            image-rendering: high-quality;
+            -ms-interpolation-mode: bicubic;
+            object-fit: contain;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        @media (max-width: 768px) {
+            .logo-img {
+                height: 60px;
+                max-width: 280px;
+            }
+        }
+        
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+            opacity: 1;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .gallery-item img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            color: white;
+            z-index: 2;
+            transform: translateY(0);
+            opacity: 1;
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        /* Services Cards */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        /* Form */
+        .form-input:focus {
+            outline: none;
+            border-color: #000000;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+        
+        /* Stats Counter */
+        .stat-number {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #000000 0%, #000000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Contact Section Mobile */
+        .contact-email {
+            word-break: break-all;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .contact-form-mobile {
+            padding: 1.5rem !important;
+        }
+        
+        .contact-info-item {
+            flex-wrap: wrap;
+        }
+        
+        /* Prevent horizontal overflow */
+        .container {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .contact-section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .contact-form-mobile {
+                padding: 1rem !important;
+            }
+            
+            .contact-grid {
+                gap: 2rem !important;
+            }
+            
+            * {
+                max-width: 100%;
+            }
+            
+            img, video, iframe {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+        
+        /* Section Dividers */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
+            margin: 4rem 0;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+    
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center justify-center relative" style="background-image: url('Images/Crianças.jpg');">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 text-center text-white px-4 md:px-6 max-w-5xl mx-auto fade-in-up">
+            <div class="mb-6">
+                <span class="text-sm md:text-base font-light tracking-widest uppercase opacity-90">Fotografia Profissional</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-display font-bold mb-8 leading-tight">
+                Capturando<br/>
+                <span class="italic font-light">Momentos</span>
+            </h1>
+            <p class="text-lg md:text-xl lg:text-2xl mb-12 font-light max-w-2xl mx-auto leading-relaxed opacity-95">
+                Transformando instantes em memórias eternas através da arte da fotografia
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
+                <a href="#portfolio" class="px-10 py-4 bg-white text-gray-900 font-semibold rounded-full hover:bg-gray-50 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl text-sm tracking-wide">
+                    <i class="fas fa-images mr-2"></i>Ver Portfolio
+                </a>
+                <a href="#contato" class="px-10 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white/10 transition-all duration-300 transform hover:scale-105 text-sm tracking-wide">
+                    <i class="fas fa-envelope mr-2"></i>Entre em Contato
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg class="w-6 h-6 text-white opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-4 md:px-6 bg-white">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-20 fade-in-up">
+                <span class="text-sm font-light tracking-widest uppercase text-gray-500 mb-4 block">Meu Trabalho</span>
+                <h2 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 text-gray-900">Portfolio</h2>
+                <div class="w-24 h-1 bg-black mx-auto mb-6"></div>
+                <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Uma seleção cuidadosa dos meus trabalhos favoritos, cada imagem contando uma história única
+                </p>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <!-- Portfolio Item 1 -->
+                <div class="gallery-item rounded-lg shadow-md overflow-hidden" data-image="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.03.43_134e2acc.jpg" data-category="Retratos">
+                    <img src="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.03.43_134e2acc.jpg" 
+                         alt="Retratos" 
+                         class="w-full h-96 object-cover">
+                    <div class="gallery-overlay">
+                        <h3 class="text-2xl font-display font-semibold mb-2">Retratos</h3>
+                        <p class="text-sm opacity-90">Capturando a essência única de cada pessoa</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 2 -->
+                <div class="gallery-item rounded-lg shadow-md overflow-hidden" data-image="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.30.06_126734aa.jpg" data-category="Ensaio de Casal">
+                    <img src="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.30.06_126734aa.jpg" 
+                         alt="Ensaio de Casal" 
+                         class="w-full h-96 object-cover">
+                    <div class="gallery-overlay">
+                        <h3 class="text-2xl font-display font-semibold mb-2">Ensaio de Casal</h3>
+                        <p class="text-sm opacity-90">Fotografias românticas antes ou após o casamento</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 3 -->
+                <div class="gallery-item rounded-lg shadow-md overflow-hidden" data-image="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.34.02_2844a5ea.jpg" data-category="Eventos">
+                    <img src="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.34.02_2844a5ea.jpg" 
+                         alt="Eventos" 
+                         class="w-full h-96 object-cover">
+                    <div class="gallery-overlay">
+                        <h3 class="text-2xl font-display font-semibold mb-2">Eventos</h3>
+                        <p class="text-sm opacity-90">Documentando momentos especiais com excelência</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 4 -->
+                <div class="gallery-item rounded-lg shadow-md overflow-hidden" data-image="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.04.36_66694f8b.jpg" data-category="Comida">
+                    <img src="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.04.36_66694f8b.jpg" 
+                         alt="Comida" 
+                         class="w-full h-96 object-cover">
+                    <div class="gallery-overlay">
+                        <h3 class="text-2xl font-display font-semibold mb-2">Comida</h3>
+                        <p class="text-sm opacity-90">Fotografia gastronômica profissional</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 5 -->
+                <div class="gallery-item rounded-lg shadow-md overflow-hidden" data-image="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.05.23_8aaa23a1.jpg" data-category="Ensaios">
+                    <img src="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.05.23_8aaa23a1.jpg" 
+                         alt="Ensaios" 
+                         class="w-full h-96 object-cover">
+                    <div class="gallery-overlay">
+                        <h3 class="text-2xl font-display font-semibold mb-2">Ensaios</h3>
+                        <p class="text-sm opacity-90">Sessões personalizadas e criativas</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 6 -->
+                <div class="gallery-item rounded-lg shadow-md overflow-hidden" data-image="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.19.24_a92fe1ff.jpg" data-category="Seção Crianças">
+                    <img src="Images/Imagem do WhatsApp de 2025-12-05 à(s) 16.19.24_10d52335.jpg" 
+                         alt="Seção Crianças" 
+                         class="w-full h-96 object-cover">
+                    <div class="gallery-overlay">
+                        <h3 class="text-2xl font-display font-semibold mb-2">Crianças</h3>
+                        <p class="text-sm opacity-90">Capturando momentos especiais da infância</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" id="lightbox-close">
+                <i class="fas fa-times"></i>
+            </span>
+            <img id="lightbox-image" src="" alt="">
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-24 px-4 md:px-6 bg-gray-50">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-sm font-light tracking-widest uppercase text-gray-500 mb-4 block">Conheça</span>
+                <h2 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 text-gray-900">Sobre Mim</h2>
+                <div class="w-24 h-1 bg-gray-900 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in slide-in">
+                    <div class="relative overflow-hidden rounded-lg shadow-2xl">
+                        <img src="Images/Imagem do WhatsApp de 2025-12-05 à(s) 14.01.54_69df21e4.jpg" 
+                             alt="Maria Eduarda - Fotógrafa" 
+                             class="w-full h-auto object-cover">
+                    </div>
+                </div>
+                <div class="fade-in-up">
+                    <h3 class="text-3xl md:text-4xl font-display font-semibold mb-6 text-gray-900">
+                        Transformando momentos em arte
+                    </h3>
+                    <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                        Olá! Sou uma fotógrafa apaixonada por capturar a beleza e a emoção em cada momento. 
+                        Com dois anos de experiência, transformo histórias em imagens que emocionam e permanecem 
+                        na memória para sempre.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                        Meu trabalho abrange desde retratos íntimos até grandes eventos, sempre buscando 
+                        a perfeição em cada clique. Acredito que cada foto conta uma história única e 
+                        merece ser tratada com dedicação, carinho e um olhar artístico apurado.
+                    </p>
+                    
+                    <div class="mt-12 grid grid-cols-3 gap-8 text-center border-t border-gray-200 pt-8">
+                        <div>
+                            <div class="stat-number font-display font-bold mb-2">500+</div>
+                            <div class="text-sm text-gray-600 font-medium uppercase tracking-wide">Projetos</div>
+                        </div>
+                        <div>
+                            <div class="stat-number font-display font-bold mb-2">300+</div>
+                            <div class="text-sm text-gray-600 font-medium uppercase tracking-wide">Clientes</div>
+                        </div>
+                        <div>
+                            <div class="stat-number font-display font-bold mb-2">2</div>
+                            <div class="text-sm text-gray-600 font-medium uppercase tracking-wide">Anos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-24 px-4 md:px-6 bg-white">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-20 fade-in-up">
+                <span class="text-sm font-light tracking-widest uppercase text-gray-500 mb-4 block">O Que Ofereço</span>
+                <h2 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 text-gray-900">Serviços</h2>
+                <div class="w-24 h-1 bg-black mx-auto mb-6"></div>
+                <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Uma variedade completa de serviços fotográficos ao ar livre para atender todas as suas necessidades
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 lg:gap-10">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-10 rounded-lg shadow-md border border-gray-100">
+                    <div class="w-16 h-16 bg-black rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-camera text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-display font-semibold mb-4 text-gray-900">Retratos</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Sessões personalizadas ao ar livre para capturar sua personalidade única e momentos especiais com elegância e sofisticação.
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Sessão individual</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Sessão em família</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Ensaios corporativos</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-10 rounded-lg shadow-md border border-gray-100">
+                    <div class="w-16 h-16 bg-black rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-heart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-display font-semibold mb-4 text-gray-900">Ensaio de Casal</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Sessões fotográficas românticas ao ar livre para casais, realizadas antes ou após o casamento, capturando a conexão e o amor entre vocês.
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Ensaio pré-casamento</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Ensaio pós-casamento</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Fotos digitais em alta resolução</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-10 rounded-lg shadow-md border border-gray-100">
+                    <div class="w-16 h-16 bg-black rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-display font-semibold mb-4 text-gray-900">Eventos</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Cobertura profissional para aniversários, formaturas, festas corporativas e mais, garantindo que nenhum momento seja perdido.
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Cobertura completa</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Entrega rápida</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Galeria online privada</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pacotes" class="py-24 px-4 md:px-6 bg-gray-50">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-20 fade-in-up">
+                <span class="text-sm font-light tracking-widest uppercase text-gray-500 mb-4 block">Pacotes e Valores</span>
+                <h2 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 text-gray-900">Pacotes</h2>
+                <div class="w-24 h-1 bg-black mx-auto mb-6"></div>
+                <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Escolha o pacote ideal para suas necessidades fotográficas
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+                <!-- Mini-Ensaio -->
+                <div class="service-card bg-white p-10 rounded-lg shadow-md border border-gray-100 text-center flex flex-col h-full">
+                    <h3 class="text-2xl font-display font-semibold mb-4 text-gray-900">Mini-Ensaio</h3>
+                    <div class="mb-6">
+                        <span class="text-5xl font-display font-bold text-gray-900">5</span>
+                        <span class="text-xl text-gray-600 ml-2">fotos</span>
+                    </div>
+                    <div class="mb-8">
+                        <span class="text-3xl font-display font-bold text-gray-900">R$ 60</span>
+                        <span class="text-lg text-gray-600"> a </span>
+                        <span class="text-3xl font-display font-bold text-gray-900">R$ 100</span>
+                    </div>
+                    <ul class="space-y-3 text-gray-700 mb-8 text-left flex-grow">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>5 fotos editadas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Sessão ao ar livre</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Entrega: 2 a 3 dias</span>
+                        </li>
+                    </ul>
+                    <a href="#contato" class="btn-contratar block w-full px-6 py-3 bg-black text-white font-semibold rounded-lg hover:bg-gray-900 transition-all duration-300 transform hover:scale-105 text-center mt-auto" data-pacote="Mini-Ensaio">
+                        Contratar
+                    </a>
+                </div>
+                
+                <!-- Pacote Básico -->
+                <div class="service-card bg-white p-10 rounded-lg shadow-md border border-gray-100 text-center flex flex-col h-full">
+                    <h3 class="text-2xl font-display font-semibold mb-4 text-gray-900">Pacote Básico</h3>
+                    <div class="mb-6">
+                        <span class="text-5xl font-display font-bold text-gray-900">10</span>
+                        <span class="text-xl text-gray-600 ml-2">fotos</span>
+                    </div>
+                    <div class="mb-8">
+                        <span class="text-3xl font-display font-bold text-gray-900">R$ 120</span>
+                        <span class="text-lg text-gray-600"> a </span>
+                        <span class="text-3xl font-display font-bold text-gray-900">R$ 200</span>
+                    </div>
+                    <ul class="space-y-3 text-gray-700 mb-8 text-left flex-grow">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>10 fotos editadas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Sessão ao ar livre</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Entrega: 3 a 5 dias</span>
+                        </li>
+                    </ul>
+                    <a href="#contato" class="btn-contratar block w-full px-6 py-3 bg-black text-white font-semibold rounded-lg hover:bg-gray-900 transition-all duration-300 transform hover:scale-105 text-center mt-auto" data-pacote="Pacote Básico">
+                        Contratar
+                    </a>
+                </div>
+                
+                <!-- Pacote Intermediário -->
+                <div class="service-card bg-white p-10 rounded-lg shadow-md border-2 border-black relative flex flex-col h-full">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                        <span class="bg-black text-white px-4 py-1 rounded-full text-sm font-semibold">Mais Popular</span>
+                    </div>
+                    <div class="text-center mt-4 flex flex-col h-full">
+                        <h3 class="text-2xl font-display font-semibold mb-4 text-gray-900">Pacote Intermediário</h3>
+                        <div class="mb-6">
+                            <span class="text-5xl font-display font-bold text-gray-900">20</span>
+                            <span class="text-xl text-gray-600 ml-2">fotos</span>
+                        </div>
+                        <div class="mb-8">
+                            <span class="text-3xl font-display font-bold text-gray-900">R$ 200</span>
+                            <span class="text-lg text-gray-600"> a </span>
+                            <span class="text-3xl font-display font-bold text-gray-900">R$ 350</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-700 mb-8 text-left flex-grow">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-black mr-3"></i>
+                                <span>20 fotos editadas</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-black mr-3"></i>
+                                <span>Sessão ao ar livre</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-black mr-3"></i>
+                                <span>Entrega: 5 a 7 dias</span>
+                            </li>
+                        </ul>
+                        <a href="#contato" class="btn-contratar block w-full px-6 py-3 bg-black text-white font-semibold rounded-lg hover:bg-gray-900 transition-all duration-300 transform hover:scale-105 text-center mt-auto" data-pacote="Pacote Intermediário">
+                            Contratar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Pacote Premium -->
+                <div class="service-card bg-white p-10 rounded-lg shadow-md border border-gray-100 text-center flex flex-col h-full">
+                    <h3 class="text-2xl font-display font-semibold mb-4 text-gray-900">Pacote Premium</h3>
+                    <div class="mb-6">
+                        <span class="text-5xl font-display font-bold text-gray-900">30</span>
+                        <span class="text-xl text-gray-600 ml-2">-</span>
+                        <span class="text-5xl font-display font-bold text-gray-900">40</span>
+                        <span class="text-xl text-gray-600 ml-2">fotos</span>
+                    </div>
+                    <div class="mb-8">
+                        <span class="text-3xl font-display font-bold text-gray-900">R$ 350</span>
+                        <span class="text-lg text-gray-600"> a </span>
+                        <span class="text-3xl font-display font-bold text-gray-900">R$ 600</span>
+                    </div>
+                    <ul class="space-y-3 text-gray-700 mb-8 text-left flex-grow">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>30-40 fotos editadas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Sessão ao ar livre</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-black mr-3"></i>
+                            <span>Entrega: 7 a 10 dias</span>
+                        </li>
+                    </ul>
+                    <a href="#contato" class="btn-contratar block w-full px-6 py-3 bg-black text-white font-semibold rounded-lg hover:bg-gray-900 transition-all duration-300 transform hover:scale-105 text-center mt-auto" data-pacote="Pacote Premium">
+                        Contratar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-24 px-4 md:px-6 bg-gray-50 contact-section">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-12 md:mb-20 fade-in-up">
+                <span class="text-sm font-light tracking-widest uppercase text-gray-500 mb-4 block">Vamos Conversar</span>
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-6 text-gray-900">Entre em Contato</h2>
+                <div class="w-24 h-1 bg-black mx-auto mb-6"></div>
+                <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed px-2">
+                    Estou pronta para transformar seus momentos especiais em memórias eternas
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16 contact-grid">
+                <!-- Contact Info -->
+                <div class="fade-in slide-in">
+                    <h3 class="text-2xl md:text-3xl font-display font-semibold mb-6 md:mb-8 text-gray-900">Informações de Contato</h3>
+                    <div class="space-y-8 mb-12">
+                        <div class="flex items-start group contact-info-item">
+                            <div class="w-12 h-12 md:w-14 md:h-14 bg-black rounded-full flex items-center justify-center mr-3 md:mr-5 group-hover:bg-gray-900 transition-colors flex-shrink-0">
+                                <i class="fas fa-envelope text-white text-sm md:text-base"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-semibold mb-2 text-gray-900 text-base md:text-lg">Email</h4>
+                                <a href="mailto:mariaeduardademendoncam@gmail.com" class="text-gray-600 hover:text-gray-900 transition-colors contact-email text-sm md:text-base block">
+                                    mariaeduardademendoncam@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex items-start group contact-info-item">
+                            <div class="w-12 h-12 md:w-14 md:h-14 bg-black rounded-full flex items-center justify-center mr-3 md:mr-5 group-hover:bg-gray-900 transition-colors flex-shrink-0">
+                                <i class="fas fa-phone text-white text-sm md:text-base"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-semibold mb-2 text-gray-900 text-base md:text-lg">Telefone</h4>
+                                <a href="tel:+5514998069605" class="text-gray-600 hover:text-gray-900 transition-colors text-sm md:text-base block break-words">
+                                    (14) 99806-9605
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex items-start group contact-info-item">
+                            <div class="w-12 h-12 md:w-14 md:h-14 bg-black rounded-full flex items-center justify-center mr-3 md:mr-5 group-hover:bg-gray-900 transition-colors flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-white text-sm md:text-base"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-semibold mb-2 text-gray-900 text-base md:text-lg">Localização</h4>
+                                <p class="text-gray-600 text-sm md:text-base">Agudos, SP</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div>
+                        <h4 class="font-semibold mb-6 text-gray-900 text-lg">Redes Sociais</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://www.instagram.com/fotografadudaa" target="_blank" class="w-12 h-12 bg-black rounded-full flex items-center justify-center hover:bg-gray-900 transition-all transform hover:scale-110">
+                                <i class="fab fa-instagram text-white"></i>
+                            </a>
+                            <!-- <a href="#" target="_blank" class="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-800 transition-all transform hover:scale-110">
+                                <i class="fab fa-facebook-f text-white"></i>
+                            </a>
+                            <a href="#" target="_blank" class="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-800 transition-all transform hover:scale-110">
+                                <i class="fab fa-twitter text-white"></i>
+                            </a> -->
+                            <a href="https://wa.me/5514998069605" target="_blank" class="w-12 h-12 bg-black rounded-full flex items-center justify-center hover:bg-gray-900 transition-all transform hover:scale-110">
+                                <i class="fab fa-whatsapp text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="fade-in-up">
+                    <form id="contact-form" class="space-y-6 bg-white p-4 md:p-8 rounded-lg shadow-lg contact-form-mobile">
+                        <div>
+                            <label for="nome" class="block text-sm font-semibold mb-2 text-gray-900">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required
+                                   class="form-input w-full px-3 md:px-5 py-3 md:py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black transition-all text-sm md:text-base">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold mb-2 text-gray-900">Email</label>
+                            <input type="email" id="email" name="email" required
+                                   class="form-input w-full px-3 md:px-5 py-3 md:py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black transition-all text-sm md:text-base">
+                        </div>
+                        <div>
+                            <label for="assunto" class="block text-sm font-semibold mb-2 text-gray-900">Assunto</label>
+                            <input type="text" id="assunto" name="assunto" required
+                                   class="form-input w-full px-3 md:px-5 py-3 md:py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black transition-all text-sm md:text-base">
+                        </div>
+                        <div>
+                            <label for="mensagem" class="block text-sm font-semibold mb-2 text-gray-900">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" rows="6" required
+                                      class="form-input w-full px-3 md:px-5 py-3 md:py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black transition-all resize-none text-sm md:text-base"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full px-6 md:px-8 py-3 md:py-4 bg-black text-white font-semibold rounded-lg hover:bg-gray-900 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl text-sm md:text-base">
+                            <i class="fas fa-paper-plane mr-2"></i>Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 px-4 md:px-6">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="text-3xl font-display font-bold mb-4">Maria Eduarda</div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Transformando momentos em memórias eternas através da arte da fotografia profissional.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-lg">Links Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#sobre" class="text-gray-400 hover:text-white transition-colors">Sobre</a></li>
+                        <li><a href="#servicos" class="text-gray-400 hover:text-white transition-colors">Serviços</a></li>
+                        <li><a href="#contato" class="text-gray-400 hover:text-white transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-lg">Redes Sociais</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/fotografadudaa" target="_blank" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center hover:bg-black transition-all transform hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <!-- <a href="#" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-all transform hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-all transform hover:scale-110">
+                            <i class="fab fa-twitter"></i>
+                        </a> -->
+                        <a href="https://wa.me/5514998069605" target="_blank" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center hover:bg-black transition-all transform hover:scale-110">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 Maria Eduarda Fotografia. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imageSrc = item.getAttribute('data-image');
+                const category = item.getAttribute('data-category');
+                lightboxImage.src = imageSrc;
+                lightboxImage.alt = category;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close lightbox
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+        
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', closeLightbox);
+        }
+        
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+        
+        // Close lightbox with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+        
+        // Botões de contratar pacotes - Envia para WhatsApp
+        const botoesContratar = document.querySelectorAll('.btn-contratar');
+        botoesContratar.forEach(botao => {
+            botao.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Captura o nome do pacote
+                const nomePacote = botao.getAttribute('data-pacote');
+                
+                // Formata a mensagem para o WhatsApp
+                const mensagemWhatsApp = `*Interesse em Contratar Pacote*\n\n` +
+                    `*Pacote Escolhido:* ${nomePacote}\n\n` +
+                    `Olá! Tenho interesse em contratar o *${nomePacote}*. Gostaria de mais informações.`;
+                
+                // Codifica a mensagem para URL
+                const mensagemEncoded = encodeURIComponent(mensagemWhatsApp);
+                
+                // Número do WhatsApp (formato: código do país + DDD + número)
+                const whatsappNumber = '5514998069605';
+                
+                // Cria o link do WhatsApp
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${mensagemEncoded}`;
+                
+                // Abre o WhatsApp em uma nova aba
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+        
+        // Form submission - Envia para WhatsApp
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Captura os dados do formulário
+                const nome = document.getElementById('nome').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const assunto = document.getElementById('assunto').value.trim();
+                const mensagem = document.getElementById('mensagem').value.trim();
+                
+                // Formata a mensagem para o WhatsApp
+                const mensagemWhatsApp = `*Nova Mensagem do Site*\n\n` +
+                    `*Nome:* ${nome}\n` +
+                    `*Email:* ${email}\n` +
+                    `*Assunto/Interesse:* ${assunto}\n\n` +
+                    `*Mensagem:*\n${mensagem}`;
+                
+                // Codifica a mensagem para URL
+                const mensagemEncoded = encodeURIComponent(mensagemWhatsApp);
+                
+                // Número do WhatsApp (formato: código do país + DDD + número)
+                const whatsappNumber = '5514998069605';
+                
+                // Cria o link do WhatsApp
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${mensagemEncoded}`;
+                
+                // Abre o WhatsApp em uma nova aba
+                window.open(whatsappUrl, '_blank');
+                
+                // Mostra mensagem de sucesso
+                alert('Redirecionando para o WhatsApp...');
+                
+                // Limpa o formulário
+                contactForm.reset();
+            });
+        }
+        
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements with fade-in classes
+        document.querySelectorAll('.fade-in-up, .fade-in, .slide-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
+</html>
